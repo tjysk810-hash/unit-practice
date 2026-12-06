@@ -1,20 +1,94 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>単位の練習</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f3e9;color:#193e3a;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif}main{height:100vh;height:100dvh;max-width:1160px;margin:auto;padding:clamp(10px,3vw,38px);display:grid;grid-template-rows:auto 1fr;gap:16px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:clamp(18px,3vw,32px);margin:0}button{font:inherit;font-weight:700;cursor:pointer;color:inherit;border:1px solid #b3c5b8;background:white;border-radius:12px;padding:9px 15px}button[aria-pressed=true],.check{background:#195b50;color:white}article{min-height:0;display:grid;grid-template-columns:1.4fr 1fr;border:1px solid #b7c8b9;border-radius:20px;overflow:hidden;background:#fffef9}figure{margin:0;min-height:0;display:grid;grid-template-rows:1fr auto;padding:12px;background:#e9f1e6}svg{width:100%;height:100%;min-height:0}figcaption{text-align:center;font-size:clamp(13px,2vw,18px);font-weight:bold;padding:6px}section{align-self:center;padding:clamp(12px,3vw,38px)}h2{font-size:clamp(20px,3.4vw,38px);margin:10px 0}output{font:700 clamp(34px,6vw,64px)/1.2 system-ui;color:#18604e}input{width:100%;accent-color:#176a57;height:32px;cursor:pointer}.row small{color:#51645c}.controls{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}#msg{min-height:2.8em;font-size:15px;margin:10px 0 0}.key{width:42px;padding:7px}#scene{transform-box:view-box}.moving #scene{transition:transform .32s ease-out}.piece{transition:transform .3s ease-out}.lifted .piece{transform:translateY(-7px)}@media(prefers-reduced-motion:reduce){.moving #scene,.piece{transition:none}}svg text{font-family:inherit;fill:#193e3a;font-weight:700}
+*{box-sizing:border-box}body{margin:0;background:#f4f3e9;color:#193e3a;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif}main{height:100vh;height:100dvh;max-width:1160px;margin:auto;padding:clamp(10px,3vw,38px);display:grid;grid-template-rows:auto 1fr;gap:16px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:clamp(18px,3vw,32px);margin:0}button{font:inherit;font-weight:700;cursor:pointer;color:inherit;border:1px solid #b3c5b8;background:white;border-radius:12px;padding:9px 15px}button[aria-pressed=true],.check{background:#195b50;color:white}article{min-height:0;display:grid;grid-template-columns:1.4fr 1fr;border:1px solid #b7c8b9;border-radius:20px;overflow:hidden;background:#fffef9}figure{margin:0;min-height:0;display:grid;grid-template-rows:1fr auto;padding:12px;background:#e9f1e6}svg{width:100%;height:100%;min-height:0}figcaption{text-align:center;font-size:clamp(13px,2vw,18px);font-weight:bold;padding:6px}section{align-self:center;padding:clamp(12px,3vw,38px)}h2{font-size:clamp(20px,3.4vw,38px);margin:10px 0}output{font:700 clamp(34px,6vw,64px)/1.2 system-ui;color:#18604e}input{width:100%;accent-color:#176a57;height:32px;cursor:pointer}.row small{color:#51645c}.controls{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}#msg{min-height:2.8em;font-size:15px;margin:10px 0 0}.key{width:42px;padding:7px}#scene{transform-box:view-box}.moving #scene{transition:transform .32s ease-out}.piece,.tag,#hectare{cursor:pointer}@media(prefers-reduced-motion:reduce){.moving #scene,.piece{transition:none}}svg text{font-family:inherit;fill:#193e3a;font-weight:700}
 @media(max-width:700px) and (orientation:portrait){main{gap:8px}article{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}section{padding:9px 16px}figure{padding:5px}h2{margin:3px 0}.controls{margin-top:5px}#msg{min-height:1.4em}button{padding:7px 12px}}
 @media(max-height:490px) and (orientation:landscape){main{padding:5px;gap:4px}section{padding:7px}h2{margin:0;font-size:20px}output{font-size:28px}.controls{margin-top:3px}#msg{margin:3px 0;min-height:1.4em}button{padding:5px 9px}}
-select{font:inherit;color:inherit;border:1px solid #a6bbaa;border-radius:8px;background:white;padding:5px} [hidden]{display:none!important}</style><main><header><h1>単位の練習</h1><nav aria-label="問題を選ぶ"><button id="area">面積</button><button id="volume">体積</button></nav></header><article><figure><svg id="pic" viewBox="0 0 400 300" role="img"></svg><figcaption id="caption"></figcaption></figure><section><label id="modeLabel">目盛り <select id="mode"><option value="side">一辺を1マスずつ</option><option value="ten">面積を10倍ずつ</option></select></label><button id="replay">浮かせる</button><h2 id="question"></h2><div><output id="value"></output> <b id="unit"></b></div><input id="slider" type="range" min="0" aria-label="答えの数"><div class="row"><small id="minLabel"></small><small id="maxLabel"></small></div><div class="controls"><button class="key" id="minus" aria-label="一目盛り減らす">−</button><button class="key" id="plus" aria-label="一目盛り増やす">＋</button><button class="check" id="check">答え合わせ</button></div><p id="msg" role="status"></p></section></article></main>
+select{font:inherit;color:inherit;border:1px solid #a6bbaa;border-radius:8px;background:white;padding:5px} [hidden]{display:none!important}
+.controls.power .key{flex:0 0 58px;width:58px;font-size:14px;padding:7px 9px}.key:disabled{opacity:.42}
+
+.conversion{display:block;margin-bottom:5px}.fine{visibility:hidden;pointer-events:none}.focused .fine{visibility:visible}.focused .tag{visibility:hidden}#hectare rect:last-of-type,.piece polygon{fill-opacity:.43}.measure text{paint-order:stroke;stroke:#f6f7ec;stroke-width:.65;stroke-linejoin:round}@media(max-height:430px){.conversion{display:inline-block;margin:0 4px 0 0}.conversion[hidden]{display:none}}figure{grid-template-rows:auto minmax(0,1fr) auto auto}figure h2,.reading{text-align:center}figure h2{font-size:clamp(18px,2.8vw,32px)}.reading output{font-size:clamp(23px,4.3vw,48px)}.reading b{white-space:nowrap}.pick{display:flex;gap:8px;align-items:flex-end;margin-bottom:10px}.pick label{font-weight:600;font-size:13px}.pick select{display:block;max-width:100%}.pick span{align-self:flex-end;padding-bottom:6px}@media(max-width:550px){main{padding:7px}header{gap:3px}header button{padding:7px 8px;font-size:13px}header nav{gap:3px}h1{font-size:17px}.pick{margin-bottom:4px}.reading b{font-size:14px}}@media(max-height:500px){.pick{margin:0}.reading output{font-size:24px}figure h2{margin:0}figcaption{font-size:12px;padding:2px}}#home,#practice{max-width:850px;margin:auto;height:100vh;height:100dvh;padding:clamp(12px,4vw,42px);display:flex;flex-direction:column;gap:clamp(8px,2vh,22px)}
+#home{justify-content:center}#home h1{margin-bottom:.5em}.entrances{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.entrances button{padding:clamp(18px,4vw,35px);text-align:left;background:#fffef9;font-size:clamp(18px,3vw,26px)}.entrances small{display:block;font-size:14px;font-weight:500;margin-top:10px}.back{font-size:14px;color:#215e50;text-decoration:underline;white-space:nowrap}.brand{display:flex;gap:10px;align-items:center}
+#practice{justify-content:center}#practice header{flex:none}.quizcard{background:#fffef9;border:1px solid #b7c8b9;border-radius:20px;padding:clamp(12px,4vw,34px);text-align:center}.quizcard h2{font-size:clamp(19px,4vw,32px);margin:0}.quizcard p{margin:10px 0}.answerline{margin:10px 0;color:#195b50;overflow-wrap:anywhere}.answerline output{font-size:clamp(22px,5vw,42px)}#decimalTrack{position:relative;height:65px;margin:12px 0 6px;border:1px solid #a7bdb1;border-radius:8px;background:#edf3eb;touch-action:none;cursor:ew-resize;user-select:none}#digits{position:absolute;inset:0;display:grid;align-items:center}.digit{font:700 clamp(17px,4vw,29px)/1 system-ui;font-variant-numeric:tabular-nums}.pad{color:#93a99d}#dotHandle{pointer-events:none;position:absolute;top:50%;height:11px;width:11px;border-radius:50%;background:#9a4e0e;transform:translate(-50%,5px)}#dotHandle:after{content:'';position:absolute;top:16px;left:1px;border-bottom:7px solid #9a4e0e;border-left:5px solid transparent;border-right:5px solid transparent}.quizbuttons{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.quizbuttons button{min-width:64px}#quizFeedback{min-height:1.5em}#nextQ{background:#195b50;color:white}#practice button:disabled{opacity:.45}
+@media(max-width:550px){.entrances{grid-template-columns:1fr}.brand{flex-direction:column;gap:0;align-items:flex-start}.brand .back{font-size:11px}}
+@media(max-height:470px){#practice{padding:6px;gap:3px}.quizcard{padding:7px}.quizcard p,.answerline{margin:3px}#decimalTrack{height:49px;margin:3px 0}#dotHandle:after{top:12px}.quizcard button{padding:5px 10px}}
+</style><div id="home"><h1>単位の練習</h1><div class="entrances"><button id="toBasic">基本の変換（図解）<small>図を動かして、単位の大きさを確かめる</small></button><button id="toPractice">問題編<small>小数点を動かして、ランダム問題に答える</small></button></div></div>
+<div id="practice" hidden><header><h1>問題編</h1><a class="back" href="#home">入口に戻る</a></header><div class="quizcard"><h2 id="quizQuestion"></h2><div class="answerline"><output id="quizValue"></output> <b id="quizUnit"></b></div><div id="decimalTrack" role="slider" tabindex="0" aria-label="小数点の位置"><div id="digits" aria-hidden="true"></div><i id="dotHandle"></i></div><p>小数点をドラッグするか、ボタンで動かしましょう。</p><div class="quizbuttons"><button id="divide">÷10</button><button id="multiply">×10</button><button id="grade">答え合わせ</button></div><p id="quizFeedback" role="status"></p><button id="nextQ">次の問題</button></div></div>
+<main id="basic" hidden><header><div class="brand"><h1>基本の変換</h1><a class="back" href="#home">入口に戻る</a></div><nav aria-label="問題を選ぶ"><button id="area">面積</button><button id="volume">体積</button><button id="random" aria-label="全分野からランダム出題">ランダム出題</button></nav></header><article><figure><h2 id="question"></h2><svg id="pic" viewBox="0 0 400 300" role="img"></svg><div class="reading"><output id="value"></output> <b id="unit"></b></div><figcaption id="caption"></figcaption></figure><section><div class="pick"><label>もとの単位<select id="source"></select></label><span aria-hidden="true">→</span><label>変換先<select id="target"></select></label></div><label id="viewLabel" class="conversion">表示 <select id="view"><option value="whole">全体から</option><option value="close">手元から</option></select></label><label id="modeLabel">目盛り <select id="mode"><option value="side">一辺を1マスずつ</option><option value="ten">面積を10倍ずつ</option></select></label><input id="slider" type="range" min="0" aria-label="答えの数"><div class="row"><small id="minLabel"></small><small id="maxLabel"></small></div><div id="controls" class="controls"><button class="key" id="minus" aria-label="一目盛り減らす">−</button><button class="key" id="plus" aria-label="一目盛り増やす">＋</button><button class="check" id="check">答え合わせ</button></div><p id="msg" role="status"></p></section></article></main>
 <script>
 const el=id=>document.getElementById(id);
 let volume=false;
-let lifted=false;
+let followClose=false;
+// Values use square metres and millilitres as their respective base units.
+const quantities=[
+ {'km²':1000000,ha:10000,a:100,'m²':1,'cm²':0.0001},
+ {'m³':1000000,L:1000,dL:100,mL:1}
+];
+const diagrams=[
+ ['km²','ha',1,'1 km','1 ha','100 m','10 m'],
+ ['ha','m²',100,'100 m','1 a','10 m','1 m'],
+ ['ha','a',1,'100 m','1 a','10 m','1 m'],
+ ['a','m²',1,'10 m','1 m²','1 m','10 cm'],
+ ['m²','cm²',100,'1 m','100 cm²','10 cm','1 cm'],
+ ['km²','a',100,'1 km','1 ha','100 m','10 m'],
+ ['m³','L',1,'100 cm','1 L','10 cm','1 cm'],
+ ['m³','mL',1000,'100 cm','1 L','10 cm','1 cm'],
+ ['L','mL',1,'10 cm','1 mL','1 cm','1 mm']
+];
+const selected=['km²/ha','m³/L'];
+function pair(){return selected[Number(volume)].split('/')}
+function diagram(){const [a,b]=pair();return diagrams.find(d=>d[0]===a&&d[1]===b)}
+function ratio(){const [a,b]=pair(),q=quantities[Number(volume)];return Number((q[a]/q[b]).toPrecision(12))}
+function detailed(){return blockFactor()>1}
+function blockFactor(){return diagram()?.[2]||1}
+function unitLabel(symbol,other){
+ if(symbol!=='mL')return symbol;
+ return other==='m³'?'cm³（mL）':'mL（cm³）';
+}
+function unit(){return unitLabel(pair()[1],pair()[0])}
+function sourceLabel(){return unitLabel(pair()[0],pair()[1])}
+function areaBlock(){return diagram()[4]==='1 mL'?'1 '+unit():diagram()[4]}
+function numberText(n){return n.toLocaleString('ja-JP',{maximumFractionDigits:12})}
+function gridLines(a,b){
+ let lines='';
+ for(let i=1;i<10;i++){
+  const t=i/10;
+  for(const [across,along] of [[a,b],[b,a]]){
+   const start=[0,0,0];start[across]=t;
+   lines+='M'+point(start);start[along]=1;lines+='L'+point(start);
+  }
+ }
+ return lines;
+}
 const slider=el('slider'), pic=el('pic');
 function areaDrawing(){
  const cell=areaCell(), edge=10*cell;
  return '<defs><pattern id="cells" x="82" y="264" width="'+cell+'" height="'+cell+'" patternUnits="userSpaceOnUse"><path d="M0 '+cell+'V0H'+cell+'" stroke="#577669" stroke-width="1" fill="none"/></pattern></defs>'+
  '<rect x="82" y="'+(264-edge)+'" width="'+edge+'" height="'+edge+'" fill="#f9fcf4"/><path id="fill" fill="#82bea0"/><path id="gridFill" fill="url(#cells)"/>'+
  '<rect x="82" y="'+(264-edge)+'" width="'+edge+'" height="'+edge+'" fill="url(#cells)" stroke="#193e3a" stroke-width="2.5"/>'+
- '<text x="77" y="'+(265-edge/2)+'" font-size="13" text-anchor="end">1 km</text>';
+ '<text x="77" y="'+(265-edge/2)+'" font-size="13" text-anchor="end">'+diagram()[3]+'</text>';
+}
+function hectareDetail(){
+ let lines='';
+ for(let i=1;i<10;i++){const t=i*2.3;lines+='M'+t+' 0v23M0 '+t+'h23'}
+ return '<g transform="translate(82 241)" id="hectare" role="button" tabindex="0" aria-label="'+areaBlock()+'を手元から見る"><rect x="-5" y="-5" width="33" height="33" fill="transparent"/><rect width="23" height="23" fill="#ffd071" stroke="#865a19" stroke-width=".45"/><path class="fine" d="'+lines+'" stroke="#785b27" stroke-width=".14" fill="none"/><g class="fine measure" text-anchor="middle"><path d="M0 24v1m0 -.5h23m0 -.5v1" stroke="#504a35" stroke-width=".22"/><text x="11.5" y="27" font-size="2">'+diagram()[5]+'</text></g></g>';
+}
+function unitSteps(){return detailed() && (volume?cubicMode():!powerMode())}
+function unitCube(side){
+ // Coordinates are in 10 cm blocks. Draw only the three visible faces.
+ const extent=side/10;
+ const shapes=[];
+ for(const [a,b,color] of [[0,1,'#70bfac'],[0,2,'#399b86'],[1,2,'#267a6a']]){
+  const at=(i,j)=>{const p=[0,0,0];p[a]=i;p[b]=j;return point(p)};
+  const outline=[at(0,0),at(extent,0),at(extent,extent),at(0,extent)].join(' ');
+  const stride=side<=20?1:10;
+  let lines='';
+  for(let i=stride;i<side;i+=stride){
+   const t=i/10;
+   lines+='M'+at(t,0)+'L'+at(t,extent)+'M'+at(0,t)+'L'+at(extent,t);
+  }
+  shapes.push('<polygon points="'+outline+'" fill="'+color+'" stroke="#194c40" stroke-width=".24"/><path d="'+lines+'" fill="none" stroke="#315f51" stroke-width=".17"/>');
+ }
+ return shapes.join('');
 }
 function areaCell(){return 23}
 function point(p){let [x,y,z]=p;return [195+(y-x)*11,129-(x+y)*5+z*11].join(',')}
@@ -22,98 +96,378 @@ function face(origin,a,b,color){
  const corners=[[0,0],[1,0],[1,1],[0,1]].map(([i,j])=>{let p=origin.slice();p[a]+=i;p[b]+=j;return point(p)});
  return '<polygon points="'+corners.join(' ')+'" fill="'+color+'" stroke="#436558" stroke-width=".85" stroke-linejoin="round"/>';
 }
+function referenceCubeEdges(){
+ const front=point([0,0,0]), left=point([10,0,0]), right=point([0,10,0]);
+ const bottom=point([0,0,10]);
+ const outline=[left,point([10,10,0]),right,point([0,10,10]),bottom,point([10,0,10])];
+ const edges='M'+outline.join('L')+'Z M'+left+'L'+front+'L'+right+' M'+front+'L'+bottom;
+ return '<path id="referenceEdges" d="'+edges+'" visibility="hidden" fill="none" stroke="#173e36" stroke-width="3.2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" pointer-events="none"/>';
+}
 function cubeDrawing(){
- let shell='',extra='',extension='',piece='',recess='';
+ let shell='',extension='',piece='';
  for(const [a,b,c,tint,gold] of [[0,1,2,'#d6e9d6','#ffcd71'],[0,2,1,'#a1c8b2','#e5a23a'],[1,2,0,'#78ab94','#c98928']]){
-  let inner=[0,0,0];inner[c]=1;recess+=face(inner,a,b,'#466e60');piece+=face([0,0,0],a,b,gold);
+  piece+=face([0,0,0],a,b,gold);
+  piece+='<path class="fine" d="'+gridLines(a,b)+'" fill="none" stroke="#664b25" stroke-width=".13"/>';
   for(let i=0;i<14;i++)for(let j=0;j<14;j++){
    const p=[0,0,0];p[a]=i;p[b]=j;
-   const level=b===2?10-j:10;
    const shade=['#70bfac','#399b86','#267a6a'][c];
    const span=Math.max(i,j)+1;
    if(span>10){
     extension+=face(p,a,b,shade).replace('<polygon','<polygon data-extension="'+span+'" visibility="hidden"');
     continue;
    }
-   const tile=face(p,a,b,'#f0f0e6').replace('<polygon','<polygon data-span="'+span+'" data-shade="'+shade+'" data-level="'+level+'"');
-   if(i||j)shell+=tile;
-   extra+=tile.replace('data-level="'+level+'"','data-level="'+(10+level)+'"');
+   const tile=face(p,a,b,'#f0f0e6').replace('<polygon','<polygon data-span="'+span+'" data-shade="'+shade+'"');
+   shell+=tile;
   }
  }
  const axes=[
-  ['M85 205l110 50',125,251,'横 ×10'],
-  ['M197 255l110 -50',254,250,'奥 ×10'],
-  ['M325 80v110',355,140,'高さ ×10']
+  ['M85 205l110 50',125,251,'横'],
+  ['M197 255l110 -50',254,250,'奥'],
+  ['M325 80v110',354,140,'高さ']
  ];
- const arrows=axes.map(([d,x,y,label])=>'<path d="'+d+'" stroke="#216655" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="'+x+'" y="'+y+'" font-size="13" text-anchor="middle">'+label+'</text>').join('');
- return '<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#216655"/></marker></defs>'+extension+recess+shell+'<g class="piece">'+piece+'</g><g class="tag"><path d="M195 117l0 -25h20" stroke="#785d34" fill="none"/><text x="217" y="96">1 L</text></g>'+'<g id="axes">'+arrows+'</g><g id="extraCube" transform="translate(300 0)" visibility="hidden">'+extra+'<text x="195" y="271" text-anchor="middle">1 m³ をこえた分</text></g>';
+ const arrows=axes.map(([d,x,y,label])=>'<path d="'+d+'" stroke="#216655" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="'+x+'" y="'+y+'" font-size="13" text-anchor="middle">'+label+' <tspan class="edgeValue">10個分</tspan></text>').join('');
+ return '<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#216655"/></marker></defs>'+extension+shell+'<g id="activeCube"></g><g id="litre" class="piece" role="button" tabindex="0" aria-label="'+areaBlock()+'の立方体を手元から見る" aria-pressed="false"><rect x="176" y="111" width="38" height="38" fill="transparent"/>'+piece+'</g><g class="tag" id="litreTag"><path d="M195 117l0 -25h20" stroke="#785d34" fill="none"/><text x="217" y="96">'+areaBlock()+'</text></g>'+'<g class="fine measure"><path d="M207 124h1m-.5 0v11m-.5 0h1" fill="none" stroke="#675435" stroke-width=".2"/><text x="208.5" y="130.5" font-size="2">'+diagram()[5]+'</text></g><g id="axes">'+arrows+'</g>'+referenceCubeEdges();
 }
 function cubicMode(){return volume && el('mode').value==='cube'}
-function powerMode(){return !volume && el('mode').value==='ten'}
+function powerMode(){return el('mode').value==='ten'}
 function answer(){
+ if(!diagram())return 10**Number(slider.value);
  const pos=Number(slider.value);
- if(volume)return cubicMode()?pos**3:pos;
+ if(unitSteps())return pos**(volume?3:2)/blockFactor();
+ if(volume)return powerMode()?10**pos/blockFactor():pos**3;
  return powerMode()?10**pos:pos*pos;
 }
-function update(animate=false){
+function updateStepButtons(){
+ const power=powerMode(), exp=Number(slider.value);
+ el('controls').classList.toggle('power',power);
+ const labels=power?['÷10','×10']:['−','＋'];
+ ['minus','plus'].forEach((id,i)=>{
+  const button=el(id);
+  button.textContent=labels[i];
+  button.setAttribute('aria-label',power?labels[i]:(i?'一目盛り増やす':'一目盛り減らす'));
+  button.disabled=exp===Number(i?slider.max:slider.min);
+ });
+
+}
+function update(animate=false,manual=false){
+ if(!diagram()){
+  updateStepButtons();
+  const formatted=numberText(answer());
+  el('value').textContent=formatted;slider.setAttribute('aria-valuetext',formatted+' '+unit());
+  el('msg').textContent='';
+  let stage=0;
+  if(manual)stage=el('view').value==='close'?Math.min(destination+1,levels.length-1):0;
+  else if(animate){
+   const amount=answer()*quantities[Number(volume)][pair()[1]];
+   for(let j=1;j<levels.length;j++)if(amount<=levels[j].amount*(1+1e-10))stage=j;
+  }
+  moveCamera(stage,animate);return;
+ }
  pic.classList.toggle("moving",Boolean(animate));
+ updateStepButtons();
  let scale=1;
- const n=answer(), formatted=n.toLocaleString('ja-JP');
+ const n=answer(), formatted=(n*blockFactor()).toLocaleString('ja-JP');
+ const blockSide=volume?Math.cbrt(n):Math.sqrt(n);
+ if(!manual)el('view').value=followClose && blockSide<=1?'close':'whole';
+ const focused=el('view').value==='close';
+ pic.classList.toggle('focused',focused);
+ el(volume?'litre':'hectare').setAttribute('aria-pressed',String(focused));
  el('value').textContent=formatted;
- slider.setAttribute('aria-valuetext',formatted+(volume?' L':' ha'));
+ slider.setAttribute('aria-valuetext',formatted+' '+unit());
  el('msg').textContent='';
  if(!volume){
   const side=areaCell()*Math.sqrt(n);
   scale=Math.min(1,230/side);
+
   const shape='M82 264h'+side+'v-'+side+'H82z';
   el('fill').setAttribute('d',shape);el('gridFill').setAttribute('d',shape);
-  el('caption').textContent=powerMode()?'左へひと目盛りで面積が ÷10、右へひと目盛りで ×10':slider.value+' × '+slider.value+' マス ＝ '+formatted+' ha（ひとマス 1 ha）';
+  el('caption').textContent=powerMode()?'左へひと目盛りで面積が ÷10、右へひと目盛りで ×10':slider.value+' × '+slider.value+' マス'+(detailed()?' × 100 '+unit():'')+' ＝ '+formatted+' '+unit()+'（ひとマス '+areaBlock()+'）';
  }else{
-  const cubic=cubicMode(), side=Number(slider.value), layers=n/100;
-  for(const tile of pic.querySelectorAll('[data-level]')){
-   const filled=cubic?Number(tile.dataset.span)<=side:Number(tile.dataset.level)<=layers;
+  const side=Number(slider.value);
+  const edgeCm=10*Math.cbrt(n);
+  const drawScaledCube=unitSteps()||powerMode();
+  for(const tile of pic.querySelectorAll('[data-span]')){
+   const filled=!drawScaledCube && Number(tile.dataset.span)<=side;
    tile.setAttribute('fill',filled?tile.dataset.shade:'#f0f0e6');
   }
   for(const tile of pic.querySelectorAll('[data-extension]')){
-   tile.setAttribute('visibility',cubic && Number(tile.dataset.extension)<=side?'visible':'hidden');
+   tile.setAttribute('visibility',!drawScaledCube && Number(tile.dataset.extension)<=side?'visible':'hidden');
   }
-  const axes=el('axes');
-  axes.setAttribute('visibility',cubic && side>10?'hidden':'visible');
-  const overflow=!cubic && layers>10;
-  el('extraCube').setAttribute('visibility',overflow?'visible':'hidden');
-  scale=cubic?Math.min(1,10/side):overflow?0.58:1;
-  el('caption').textContent=cubic?side+' × '+side+' × '+side+' 個 ＝ '+formatted+' L':'色のついた段：'+layers+' 段（一段 100 L）';
+  el('referenceEdges').setAttribute('visibility',n>=1000?'visible':'hidden');
+  el('axes').setAttribute('visibility',n>1000?'hidden':'visible');
+  scale=Math.min(1,100/edgeCm);
+  el('activeCube').innerHTML=drawScaledCube?unitCube(edgeCm):'';
+  el('caption').textContent=powerMode()?'左へひと目盛りで体積が ÷10、右へひと目盛りで ×10':side+' × '+side+' × '+side+' 個 ＝ '+formatted+' '+unit();
+
  }
+ if(unitSteps()){
+  const side=Number(slider.value),length=diagram()[6].split(' ')[1];
+  el('caption').textContent='一辺 '+(side*parseFloat(diagram()[6]))+' '+length+'　'+(volume?[side,side,side]:[side,side]).join(' × ')+' ＝ '+formatted+' '+unit();
+ }
+ if(volume && n>=1000 && !focused)el('caption').textContent+='　太線：1 '+pair()[0];
  const scene=el('scene');
- scene.style.transformOrigin=volume?(cubicMode()?'195px 129px':'50px 150px'):'82px 264px';
- scene.style.transform='scale('+scale+')';
+ scene.style.transformOrigin=volume?'195px 129px':'82px 264px';
+ scene.style.transform=focused?(volume?'translate(5px,12px) scale(7)':'translate(32px,-28px) scale(7)'):'scale('+scale+')';
+ if(focused){
+  el('caption').textContent=areaBlock()+' は一辺 '+diagram()[5]+'。細かい'+(volume?'立方体':'マス')+'の一辺は '+diagram()[6]+'。';
+ }
+
 }
 
-function draw(){pic.setAttribute("viewBox","0 0 400 300");pic.innerHTML='<g id="scene">'+(volume?cubeDrawing():areaDrawing())+'</g>';pic.setAttribute('aria-label',volume?'一辺1 mの立方体の三面を10×10に区切り、角の一個を取り出す図':'一辺1 kmの正方形を縦横10等分した図');update()}
-function select(v){volume=v;el('volume').setAttribute('aria-pressed',v);el('area').setAttribute('aria-pressed',!v);
- el('replay').hidden=!v;lifted=false;pic.classList.remove('lifted');
- el('replay').textContent='浮かせる';el('replay').setAttribute('aria-pressed','false');
- const cubic=cubicMode();
- slider.min=v?(cubic?1:0):powerMode()?-2:1;
- slider.max=v?(cubic?14:2000):powerMode()?3:14;
- slider.step=v&&!cubic?100:1;slider.value=(v&&!cubic)||powerMode()?0:1;
- el('minLabel').textContent=v?(cubic?'一辺 1 個':'0 L'):powerMode()?'0.01 ha':'一辺 1 マス';
- el('question').textContent=v?'1 m³ は何 L？':'1 km² は何 ha？';el('unit').textContent=v?'L':'ha';
- el('maxLabel').textContent=v?(cubic?'一辺 14 個':'2,000 L'):powerMode()?'1,000 ha':'一辺 14 マス';el('caption').textContent=v?'角の一個は、一辺 10 cm の立方体':'一辺 100 m のひとマスが 1 ha';draw()}
-const modes={area:'side',volume:'cube'};
-function topic(v){
- const choices=v?[['cube','一辺を1個ずつ（3乗）'],['layers','100 L ずつ']]:[['side','一辺を1マスずつ'],['ten','面積を10倍ずつ']];
- el('mode').replaceChildren(...choices.map(([value,label])=>new Option(label,value)));
- el('mode').value=modes[v?'volume':'area'];select(v);
+let edgeTimer;
+function bindPiece(){
+ const piece=el(volume?'litre':'hectare');
+ piece.onclick=toggleView;
+ piece.onkeydown=event=>{
+  if(event.key==='Enter'||event.key===' '){event.preventDefault();if(!event.repeat)toggleView()}
+ };
 }
+function bindVolumeDiagram(){
+ el('litreTag').onclick=toggleView;
+ let showLength=false;
+ edgeTimer=setInterval(()=>{
+  showLength=!showLength;
+  for(const label of pic.querySelectorAll('.edgeValue'))label.textContent=showLength?diagram()[3]:'10個分';
+ },3500);
+}
+function draw(){clearInterval(edgeTimer);pic.setAttribute('role','group');pic.setAttribute("viewBox","0 0 400 300");pic.innerHTML='<g id="scene">'+(volume?cubeDrawing():areaDrawing()+hectareDetail())+'</g>';pic.setAttribute('aria-label','1 '+sourceLabel()+' の'+(volume?'立方体':'正方形')+'と、その一部分の拡大図');bindPiece();if(volume)bindVolumeDiagram();update()}
+// Dimensions in metres (area) or centimetres (volume). A decimal litre unit
+// can be a slice of its parent cube, so its three edges need not be equal.
+function physicalEdges(amount){
+ if(!volume)return [Math.sqrt(amount),Math.sqrt(amount)];
+ const exp=Math.floor(Math.log10(amount)+1e-9), base=10**Math.floor(exp/3);
+ const remainder=((exp%3)+3)%3;
+ return [base*(remainder>=1?10:1),base*(remainder>=2?10:1),base];
+}
+function relationLevels(){
+ const sizes=quantities[Number(volume)], [source,target]=pair();
+ const largest=Math.max(sizes[source],sizes[target]), smallest=Math.min(sizes[source],sizes[target]);
+ const levels=[];
+ for(let amount=largest;;){
+  const name=amount===sizes[source]?source:amount===sizes[target]?target:Object.keys(sizes).find(u=>sizes[u]===amount);
+  const label=name?'1 '+unitLabel(name,name===source?target:source):numberText(amount*(volume?1:10000))+(volume?' mL':' cm²');
+  levels.push({amount,label,edges:physicalEdges(amount)});
+  if(amount<=smallest)break;
+  // Always include named units (notably dL) on the route.
+  const next=Math.max(smallest,amount/(volume?1000:100));
+  amount=Math.max(next,...Object.values(sizes).filter(n=>n<amount && n>=next));
+ }
+ return levels;
+}
+let levels=[],camera=0,destination=0,frame=0,equivalentSide=0;
+function projectBox(edges,factor,fill,stroke,width,divisions){
+ const faces=volume?[[0,1],[0,2],[1,2]]:[[0,1]];
+ let svg='';
+ for(const [a,b] of faces){
+  const at=(u,v)=>{
+   const p=[0,0,0];p[a]=edges[a]*u*factor;p[b]=edges[b]*v*factor;
+   return volume?[198+(p[1]-p[0])*.51,144-(p[0]+p[1])*.25+p[2]*.55].join(','):[80+p[0],253-p[1]].join(',');
+  };
+  svg+='<polygon points="'+[at(0,0),at(1,0),at(1,1),at(0,1)].join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linejoin="round"/>';
+  if(!divisions)continue;
+  let lines='';
+  for(let i=1;i<divisions[a];i++)lines+='M'+at(i/divisions[a],0)+'L'+at(i/divisions[a],1);
+  for(let i=1;i<divisions[b];i++)lines+='M'+at(0,i/divisions[b])+'L'+at(1,i/divisions[b]);
+  svg+='<path d="'+lines+'" stroke="#618278" fill="none" stroke-width=".8"/>';
+ }
+ return svg;
+}
+function paintRelation(){
+ const i=Math.min(Math.floor(camera),levels.length-1), level=levels[i], next=levels[i+1];
+ const max=e=>Math.max(...e.edges);
+ const factor=215/max(level)*(next?(max(level)/max(next))**(camera-i):1);
+ const targetAmount=answer()*quantities[Number(volume)][pair()[1]];
+ const selectedEdges=physicalEdges(targetAmount);
+ const fitted=factor*Math.min(1,max(levels[0])/Math.max(...selectedEdges));
+ let svg='';
+ // Draw the parent before the child so the same corner stays in sight.
+ for(let j=Math.max(0,i-1);j<=Math.min(i+1,levels.length-1);j++){
+  const l=levels[j], child=levels[j+1];
+  const cuts=child?l.edges.map((n,k)=>Math.round(n/child.edges[k])):null;
+  svg+=projectBox(l.edges,fitted,j===i+1?'#f4d28b':'#e4eee2','#446c5d',1.4,cuts);
+ }
+ if(levels.length>1)svg+='<g opacity=".55">'+projectBox(selectedEdges,fitted,'#54aa91','#166b5c',1.1)+'</g>';
+ const src=physicalEdges(quantities[Number(volume)][pair()[0]]);
+ svg+=projectBox(src,fitted,'none','#193e3a',2.7);
+ const labelLevel=levels[Math.min(Math.round(camera),levels.length-1)];
+ const caption=volume?labelLevel.edges.map(n=>numberText(n)).join(' × ')+' cm':('一辺 '+(labelLevel.edges[0]>=1?numberText(labelLevel.edges[0])+' m':numberText(labelLevel.edges[0]*100)+' cm'));
+ pic.innerHTML='<g pointer-events="none">'+svg+'</g><g pointer-events="none"><rect x="6" y="6" width="388" height="27" rx="5" fill="#f6f9f0"/><text x="200" y="25" text-anchor="middle" font-size="14">'+(levels.length===1?'1 '+pair()[equivalentSide]:labelLevel.label)+'　'+caption+'</text></g>';
+ el('caption').textContent=levels.length===1?'タップで単位を切り替え：1 cm³ ＝ 1 mL':'太線：1 '+sourceLabel()+'　緑：選んだ量　'+(destination===levels.length-1?'タップで全体へ':'タップで一段拡大');
+}
+function moveCamera(stage,animate){
+ cancelAnimationFrame(frame);
+ destination=Math.min(levels.length-1,Math.max(0,stage));
+ el('view').value=destination?'close':'whole';
+ const start=camera, distance=Math.abs(destination-start);
+ if(!animate||distance<.001||matchMedia('(prefers-reduced-motion: reduce)').matches){camera=destination;paintRelation();return}
+ const begin=performance.now(), duration=380*distance;
+ function step(now){
+  const t=Math.min(1,(now-begin)/duration);
+  camera=start+(destination-start)*t*t*(3-2*t);
+  paintRelation();
+  if(t<1)frame=requestAnimationFrame(step);
+ }
+ frame=requestAnimationFrame(step);
+}
+function nextStage(){if(levels.length===1){equivalentSide=1-equivalentSide;paintRelation();return}moveCamera(destination===levels.length-1?0:destination+1,true)}
+function drawRelation(){
+ clearInterval(edgeTimer);
+ levels=relationLevels();camera=destination=equivalentSide=0;
+ pic.classList.remove('focused');
+ pic.setAttribute('viewBox','0 0 400 300');pic.setAttribute('role','button');
+ pic.setAttribute('aria-label',levels.map(l=>l.label).join(' → ')+(levels.length>1?'。選択すると縮尺を変更':'。選択すると単位を切り替え'));
+ pic.setAttribute('tabindex','0');
+ pic.onclick=nextStage;
+ pic.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)nextStage()}};
+}
+function select(v){cancelAnimationFrame(frame);pic.onclick=null;pic.onkeydown=null;pic.removeAttribute('tabindex');volume=v;el('volume').setAttribute('aria-pressed',v);el('area').setAttribute('aria-pressed',!v);
+ el('question').textContent='1 '+sourceLabel()+' は何 '+unit()+'？';el('unit').textContent=unit();
+ el('viewLabel').hidden=ratio()===1;el('modeLabel').hidden=!diagram();
+ if(!diagram()){
+  const exponent=Math.round(Math.log10(ratio()));
+  slider.min=Math.min(-1,exponent-1);slider.max=Math.max(1,exponent+1);slider.step=1;slider.value=exponent===0?-1:0;
+  el('minLabel').textContent=numberText(10**slider.min)+' '+unit();el('maxLabel').textContent=numberText(10**slider.max)+' '+unit();
+  drawRelation();update();return;
+ }
+ const power=powerMode();
+ const length=unitSteps()?diagram()[6].split(' ')[1]:(v?'個':'マス');
+ slider.min=power?(v&&detailed()?0:-2):1;
+ slider.max=power?(v?(detailed()?7:4):3):(unitSteps()?140:14);
+ slider.step=1;slider.value=power?0:1;
+ const powerLabel=exp=>(10**exp*(v?1:blockFactor())).toLocaleString('ja-JP')+' '+unit();
+ const stride=unitSteps()?parseFloat(diagram()[6]):1;
+ el('minLabel').textContent=power?powerLabel(slider.min):'一辺 '+stride+' '+length;
+ el('maxLabel').textContent=power?powerLabel(slider.max):'一辺 '+slider.max*stride+' '+length;
+ draw()}
+const modes={area:'side',volume:'cube'};
+const allowed=[
+ [['km²','ha'],['km²','a'],['km²','m²'],['ha','a'],['ha','m²'],['a','m²'],['m²','cm²']],
+ [['m³','L'],['m³','mL'],['L','dL'],['L','mL'],['dL','mL']]
+].map(group=>group.flatMap(([a,b])=>[[a,b],[b,a]]));
+function topic(v){
+ volume=v;
+ const [source,target]=pair(), pairs=allowed[Number(v)];
+ const sources=Object.keys(quantities[Number(v)]);
+ el('source').replaceChildren(...sources.map(key=>new Option(unitLabel(key,target),key)));
+ el('source').value=source;
+ const targets=pairs.filter(([a])=>a===source).map(([,b])=>b);
+ el('target').replaceChildren(...targets.map(key=>new Option(unitLabel(key,source),key)));
+ el('target').value=target;
+ const length=diagram()?.[6];
+ const stepLabel=detailed()?'一辺を'+length+'ずつ':v?'一辺を1個ずつ（3乗）':'一辺を1マスずつ';
+ const choices=diagram()?[[v?'cube':'side',stepLabel],['ten',v?'体積を10倍ずつ':'面積を10倍ずつ']]:[['ten','10倍ずつ']];
+ el('mode').replaceChildren(...choices.map(([value,label])=>new Option(label,value)));
+ el('mode').value=diagram()?modes[v?'volume':'area']:'ten';select(v);
+}
+function choose(v,source,target){
+ selected[Number(v)]=source+'/'+target;
+ modes[v?'volume':'area']=v?'cube':'side';
+ topic(v);
+}
+el('source').onchange=()=>{
+ const source=el('source').value, current=pair()[1];
+ const targets=allowed[Number(volume)].filter(([a])=>a===source).map(([,b])=>b);
+ choose(volume,source,targets.includes(current)?current:targets[0]);
+};
+el('target').onchange=()=>choose(volume,pair()[0],el('target').value);
+let remaining=[];
+el('random').onclick=()=>{
+ if(!remaining.length)remaining=allowed.flatMap((group,g)=>group.map(([a,b])=>[Boolean(g),a,b]));
+ const candidates=remaining.filter(([v,a,b])=>v!==volume||selected[Number(v)]!==a+'/'+b);
+ const pool=candidates.length?candidates:remaining;
+ const pick=pool[Math.floor(Math.random()*pool.length)];
+ remaining.splice(remaining.indexOf(pick),1);
+ choose(...pick);
+};
+el('view').onchange=()=>{followClose=el('view').value==='close';update(true,true)};
 el('mode').onchange=()=>{modes[volume?'volume':'area']=el('mode').value;select(volume)};
 el('area').onclick=()=>topic(false);el('volume').onclick=()=>topic(true);
-el('replay').onclick=()=>{
- lifted=!lifted;pic.classList.toggle('lifted',lifted);
- el('replay').textContent=lifted?'もとにもどす':'浮かせる';
- el('replay').setAttribute('aria-pressed',String(lifted));
-};
+function toggleView(){
+ el('view').value=el('view').value==='close'?'whole':'close';
+ el('view').onchange();
+}
 slider.oninput=()=>update(true);
 el('plus').onclick=()=>{slider.stepUp();update(true)};el('minus').onclick=()=>{slider.stepDown();update(true)};
-el('check').onclick=()=>{let correct=answer()===(volume?1000:100);el('msg').textContent=correct?(volume?'正解！ 100 個の段が 10 段で 1,000 L。':'正解！ 10 × 10 ＝ 100 ha。'):(volume?'手前の一面に 100 個。奥に何列ありますか？':'一列に 10 マス。何列ありますか？')};topic(false);
+el('check').onclick=()=>{
+ const correct=Math.abs(Math.log10(answer()*blockFactor()/ratio()))<1e-10;
+ el('msg').textContent=correct?'正解！ 1 '+sourceLabel()+' ＝ '+numberText(ratio())+' '+unit()+'。':
+ diagram()?'一辺にいくつ並ぶか、図を確かめましょう。':'単位の大きさと換算の向きを確かめましょう。';
+};topic(false);
+const quizPool=allowed.flatMap((group,index)=>group.map(([from,to])=>({index,from,to})));
+let bag=[], quiz, shift=0, graded=false, pointer=null;
+function randInt(max){return Math.floor(Math.random()*max)}
+// A number is a digit string and a decimal boundary, so moving the point is exact.
+function decimalString(core,point){
+ if(point<=0)return '0.'+'0'.repeat(-point)+core;
+ if(point>=core.length)return core+'0'.repeat(point-core.length);
+ return core.slice(0,point)+'.'+core.slice(point);
+}
+function newQuiz(){
+ if(!bag.length){
+  bag=quizPool.slice();
+  for(let i=bag.length-1;i>0;i--){const j=randInt(i+1);[bag[i],bag[j]]=[bag[j],bag[i]]}
+  if(bag[bag.length-1]===quiz?.pair)[bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]];
+ }
+ const pair=bag.pop(), q=quantities[pair.index];
+ const exponent=Math.round(Math.log10(q[pair.from]/q[pair.to]));
+ let core=String(1+randInt(9));
+ for(let i=0,count=randInt(3);i<count;i++)core+=String(i===count-1?1+randInt(9):randInt(10));
+ const point=core.length-randInt(core.length+3);
+ const min=Math.min(exponent,0)-2,max=Math.max(exponent,0)+2;
+ quiz={pair,core,point,exponent,min,max,left:Math.min(0,point+min-1),right:Math.max(core.length,point+max+1)};
+ shift=0;graded=false;pointer=null;
+ el('quizQuestion').textContent=decimalString(core,point)+' '+unitLabel(pair.from,pair.to)+' は何 '+unitLabel(pair.to,pair.from)+'？';
+ el('quizUnit').textContent=unitLabel(pair.to,pair.from);
+ el('quizFeedback').textContent='';
+ el('decimalTrack').setAttribute('aria-valuemin',min);
+ el('decimalTrack').setAttribute('aria-valuemax',max);
+ paintQuiz();
+}
+function paintQuiz(){
+ const {core,point,left,right,min,max}=quiz, boundary=point+shift;
+ let cells='';
+ for(let i=left;i<right;i++){
+  const padding=i<Math.min(0,boundary-1)||i>=Math.max(core.length,boundary);
+  cells+='<span class="digit'+(padding?' pad':'')+'">'+(core[i]||'0')+'</span>';
+ }
+ el('digits').innerHTML=cells;
+ el('digits').style.gridTemplateColumns='repeat('+(right-left)+',1fr)';
+ el('dotHandle').style.left=(100*(boundary-left)/(right-left))+'%';
+ const value=decimalString(core,boundary);
+ el('quizValue').textContent=value;
+ const track=el('decimalTrack');
+ track.setAttribute('aria-valuenow',shift);track.setAttribute('aria-valuetext',value+' '+el('quizUnit').textContent);
+ track.setAttribute('aria-disabled',String(graded));
+ el('divide').disabled=graded||shift===min;el('multiply').disabled=graded||shift===max;el('grade').disabled=graded;
+}
+function movePoint(value){
+ if(graded)return;shift=Math.max(quiz.min,Math.min(quiz.max,value));el('quizFeedback').textContent='';paintQuiz();
+}
+el('divide').onclick=()=>movePoint(shift-1);
+el('multiply').onclick=()=>movePoint(shift+1);
+const track=el('decimalTrack');
+function dragPoint(event){
+ const rect=el('digits').getBoundingClientRect();
+ const boundary=quiz.left+Math.round((event.clientX-rect.left)*(quiz.right-quiz.left)/rect.width);
+ movePoint(boundary-quiz.point);
+}
+track.onpointerdown=e=>{if(graded||pointer!==null||e.button!==0)return;pointer=e.pointerId;track.setPointerCapture(pointer);dragPoint(e)};
+track.onpointermove=e=>{if(pointer===e.pointerId)dragPoint(e)};
+track.onpointerup=track.onpointercancel=track.onlostpointercapture=e=>{if(pointer===e.pointerId)pointer=null};
+track.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();movePoint(shift+(e.key==='ArrowRight'?1:-1))}};
+el('grade').onclick=()=>{
+ graded=shift===quiz.exponent;
+ el('quizFeedback').textContent=graded?'正解！ '+decimalString(quiz.core,quiz.point)+' '+unitLabel(quiz.pair.from,quiz.pair.to)+' ＝ '+el('quizValue').textContent+' '+el('quizUnit').textContent:'もう一度、単位の大きさを確かめましょう。';
+ paintQuiz();
+};
+el('nextQ').onclick=newQuiz;
+function route(){
+ const page=location.hash.slice(1);
+ el('home').hidden=page==='basic'||page==='practice';
+ el('basic').hidden=page!=='basic';el('practice').hidden=page!=='practice';
+ if(page==='practice'&&!quiz)newQuiz();
+}
+el('toBasic').onclick=()=>{location.hash='basic'};
+el('toPractice').onclick=()=>{location.hash='practice'};
+window.addEventListener('hashchange',route);route();
 </script></html>
