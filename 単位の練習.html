@@ -1,0 +1,119 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>単位の練習</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3e9;color:#193e3a;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif}main{height:100vh;height:100dvh;max-width:1160px;margin:auto;padding:clamp(10px,3vw,38px);display:grid;grid-template-rows:auto 1fr;gap:16px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:clamp(18px,3vw,32px);margin:0}button{font:inherit;font-weight:700;cursor:pointer;color:inherit;border:1px solid #b3c5b8;background:white;border-radius:12px;padding:9px 15px}button[aria-pressed=true],.check{background:#195b50;color:white}article{min-height:0;display:grid;grid-template-columns:1.4fr 1fr;border:1px solid #b7c8b9;border-radius:20px;overflow:hidden;background:#fffef9}figure{margin:0;min-height:0;display:grid;grid-template-rows:1fr auto;padding:12px;background:#e9f1e6}svg{width:100%;height:100%;min-height:0}figcaption{text-align:center;font-size:clamp(13px,2vw,18px);font-weight:bold;padding:6px}section{align-self:center;padding:clamp(12px,3vw,38px)}h2{font-size:clamp(20px,3.4vw,38px);margin:10px 0}output{font:700 clamp(34px,6vw,64px)/1.2 system-ui;color:#18604e}input{width:100%;accent-color:#176a57;height:32px;cursor:pointer}.row small{color:#51645c}.controls{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}#msg{min-height:2.8em;font-size:15px;margin:10px 0 0}.key{width:42px;padding:7px}#scene{transform-box:view-box}.moving #scene{transition:transform .32s ease-out}.piece{transition:transform .3s ease-out}.lifted .piece{transform:translateY(-7px)}@media(prefers-reduced-motion:reduce){.moving #scene,.piece{transition:none}}svg text{font-family:inherit;fill:#193e3a;font-weight:700}
+@media(max-width:700px) and (orientation:portrait){main{gap:8px}article{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}section{padding:9px 16px}figure{padding:5px}h2{margin:3px 0}.controls{margin-top:5px}#msg{min-height:1.4em}button{padding:7px 12px}}
+@media(max-height:490px) and (orientation:landscape){main{padding:5px;gap:4px}section{padding:7px}h2{margin:0;font-size:20px}output{font-size:28px}.controls{margin-top:3px}#msg{margin:3px 0;min-height:1.4em}button{padding:5px 9px}}
+select{font:inherit;color:inherit;border:1px solid #a6bbaa;border-radius:8px;background:white;padding:5px} [hidden]{display:none!important}</style><main><header><h1>単位の練習</h1><nav aria-label="問題を選ぶ"><button id="area">面積</button><button id="volume">体積</button></nav></header><article><figure><svg id="pic" viewBox="0 0 400 300" role="img"></svg><figcaption id="caption"></figcaption></figure><section><label id="modeLabel">目盛り <select id="mode"><option value="side">一辺を1マスずつ</option><option value="ten">面積を10倍ずつ</option></select></label><button id="replay">浮かせる</button><h2 id="question"></h2><div><output id="value"></output> <b id="unit"></b></div><input id="slider" type="range" min="0" aria-label="答えの数"><div class="row"><small id="minLabel"></small><small id="maxLabel"></small></div><div class="controls"><button class="key" id="minus" aria-label="一目盛り減らす">−</button><button class="key" id="plus" aria-label="一目盛り増やす">＋</button><button class="check" id="check">答え合わせ</button></div><p id="msg" role="status"></p></section></article></main>
+<script>
+const el=id=>document.getElementById(id);
+let volume=false;
+let lifted=false;
+const slider=el('slider'), pic=el('pic');
+function areaDrawing(){
+ const cell=areaCell(), edge=10*cell;
+ return '<defs><pattern id="cells" x="82" y="264" width="'+cell+'" height="'+cell+'" patternUnits="userSpaceOnUse"><path d="M0 '+cell+'V0H'+cell+'" stroke="#577669" stroke-width="1" fill="none"/></pattern></defs>'+
+ '<rect x="82" y="'+(264-edge)+'" width="'+edge+'" height="'+edge+'" fill="#f9fcf4"/><path id="fill" fill="#82bea0"/><path id="gridFill" fill="url(#cells)"/>'+
+ '<rect x="82" y="'+(264-edge)+'" width="'+edge+'" height="'+edge+'" fill="url(#cells)" stroke="#193e3a" stroke-width="2.5"/>'+
+ '<text x="77" y="'+(265-edge/2)+'" font-size="13" text-anchor="end">1 km</text>';
+}
+function areaCell(){return 23}
+function point(p){let [x,y,z]=p;return [195+(y-x)*11,129-(x+y)*5+z*11].join(',')}
+function face(origin,a,b,color){
+ const corners=[[0,0],[1,0],[1,1],[0,1]].map(([i,j])=>{let p=origin.slice();p[a]+=i;p[b]+=j;return point(p)});
+ return '<polygon points="'+corners.join(' ')+'" fill="'+color+'" stroke="#436558" stroke-width=".85" stroke-linejoin="round"/>';
+}
+function cubeDrawing(){
+ let shell='',extra='',extension='',piece='',recess='';
+ for(const [a,b,c,tint,gold] of [[0,1,2,'#d6e9d6','#ffcd71'],[0,2,1,'#a1c8b2','#e5a23a'],[1,2,0,'#78ab94','#c98928']]){
+  let inner=[0,0,0];inner[c]=1;recess+=face(inner,a,b,'#466e60');piece+=face([0,0,0],a,b,gold);
+  for(let i=0;i<14;i++)for(let j=0;j<14;j++){
+   const p=[0,0,0];p[a]=i;p[b]=j;
+   const level=b===2?10-j:10;
+   const shade=['#70bfac','#399b86','#267a6a'][c];
+   const span=Math.max(i,j)+1;
+   if(span>10){
+    extension+=face(p,a,b,shade).replace('<polygon','<polygon data-extension="'+span+'" visibility="hidden"');
+    continue;
+   }
+   const tile=face(p,a,b,'#f0f0e6').replace('<polygon','<polygon data-span="'+span+'" data-shade="'+shade+'" data-level="'+level+'"');
+   if(i||j)shell+=tile;
+   extra+=tile.replace('data-level="'+level+'"','data-level="'+(10+level)+'"');
+  }
+ }
+ const axes=[
+  ['M85 205l110 50',125,251,'横 ×10'],
+  ['M197 255l110 -50',254,250,'奥 ×10'],
+  ['M325 80v110',355,140,'高さ ×10']
+ ];
+ const arrows=axes.map(([d,x,y,label])=>'<path d="'+d+'" stroke="#216655" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="'+x+'" y="'+y+'" font-size="13" text-anchor="middle">'+label+'</text>').join('');
+ return '<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#216655"/></marker></defs>'+extension+recess+shell+'<g class="piece">'+piece+'</g><g class="tag"><path d="M195 117l0 -25h20" stroke="#785d34" fill="none"/><text x="217" y="96">1 L</text></g>'+'<g id="axes">'+arrows+'</g><g id="extraCube" transform="translate(300 0)" visibility="hidden">'+extra+'<text x="195" y="271" text-anchor="middle">1 m³ をこえた分</text></g>';
+}
+function cubicMode(){return volume && el('mode').value==='cube'}
+function powerMode(){return !volume && el('mode').value==='ten'}
+function answer(){
+ const pos=Number(slider.value);
+ if(volume)return cubicMode()?pos**3:pos;
+ return powerMode()?10**pos:pos*pos;
+}
+function update(animate=false){
+ pic.classList.toggle("moving",Boolean(animate));
+ let scale=1;
+ const n=answer(), formatted=n.toLocaleString('ja-JP');
+ el('value').textContent=formatted;
+ slider.setAttribute('aria-valuetext',formatted+(volume?' L':' ha'));
+ el('msg').textContent='';
+ if(!volume){
+  const side=areaCell()*Math.sqrt(n);
+  scale=Math.min(1,230/side);
+  const shape='M82 264h'+side+'v-'+side+'H82z';
+  el('fill').setAttribute('d',shape);el('gridFill').setAttribute('d',shape);
+  el('caption').textContent=powerMode()?'左へひと目盛りで面積が ÷10、右へひと目盛りで ×10':slider.value+' × '+slider.value+' マス ＝ '+formatted+' ha（ひとマス 1 ha）';
+ }else{
+  const cubic=cubicMode(), side=Number(slider.value), layers=n/100;
+  for(const tile of pic.querySelectorAll('[data-level]')){
+   const filled=cubic?Number(tile.dataset.span)<=side:Number(tile.dataset.level)<=layers;
+   tile.setAttribute('fill',filled?tile.dataset.shade:'#f0f0e6');
+  }
+  for(const tile of pic.querySelectorAll('[data-extension]')){
+   tile.setAttribute('visibility',cubic && Number(tile.dataset.extension)<=side?'visible':'hidden');
+  }
+  const axes=el('axes');
+  axes.setAttribute('visibility',cubic && side>10?'hidden':'visible');
+  const overflow=!cubic && layers>10;
+  el('extraCube').setAttribute('visibility',overflow?'visible':'hidden');
+  scale=cubic?Math.min(1,10/side):overflow?0.58:1;
+  el('caption').textContent=cubic?side+' × '+side+' × '+side+' 個 ＝ '+formatted+' L':'色のついた段：'+layers+' 段（一段 100 L）';
+ }
+ const scene=el('scene');
+ scene.style.transformOrigin=volume?(cubicMode()?'195px 129px':'50px 150px'):'82px 264px';
+ scene.style.transform='scale('+scale+')';
+}
+
+function draw(){pic.setAttribute("viewBox","0 0 400 300");pic.innerHTML='<g id="scene">'+(volume?cubeDrawing():areaDrawing())+'</g>';pic.setAttribute('aria-label',volume?'一辺1 mの立方体の三面を10×10に区切り、角の一個を取り出す図':'一辺1 kmの正方形を縦横10等分した図');update()}
+function select(v){volume=v;el('volume').setAttribute('aria-pressed',v);el('area').setAttribute('aria-pressed',!v);
+ el('replay').hidden=!v;lifted=false;pic.classList.remove('lifted');
+ el('replay').textContent='浮かせる';el('replay').setAttribute('aria-pressed','false');
+ const cubic=cubicMode();
+ slider.min=v?(cubic?1:0):powerMode()?-2:1;
+ slider.max=v?(cubic?14:2000):powerMode()?3:14;
+ slider.step=v&&!cubic?100:1;slider.value=(v&&!cubic)||powerMode()?0:1;
+ el('minLabel').textContent=v?(cubic?'一辺 1 個':'0 L'):powerMode()?'0.01 ha':'一辺 1 マス';
+ el('question').textContent=v?'1 m³ は何 L？':'1 km² は何 ha？';el('unit').textContent=v?'L':'ha';
+ el('maxLabel').textContent=v?(cubic?'一辺 14 個':'2,000 L'):powerMode()?'1,000 ha':'一辺 14 マス';el('caption').textContent=v?'角の一個は、一辺 10 cm の立方体':'一辺 100 m のひとマスが 1 ha';draw()}
+const modes={area:'side',volume:'cube'};
+function topic(v){
+ const choices=v?[['cube','一辺を1個ずつ（3乗）'],['layers','100 L ずつ']]:[['side','一辺を1マスずつ'],['ten','面積を10倍ずつ']];
+ el('mode').replaceChildren(...choices.map(([value,label])=>new Option(label,value)));
+ el('mode').value=modes[v?'volume':'area'];select(v);
+}
+el('mode').onchange=()=>{modes[volume?'volume':'area']=el('mode').value;select(volume)};
+el('area').onclick=()=>topic(false);el('volume').onclick=()=>topic(true);
+el('replay').onclick=()=>{
+ lifted=!lifted;pic.classList.toggle('lifted',lifted);
+ el('replay').textContent=lifted?'もとにもどす':'浮かせる';
+ el('replay').setAttribute('aria-pressed',String(lifted));
+};
+slider.oninput=()=>update(true);
+el('plus').onclick=()=>{slider.stepUp();update(true)};el('minus').onclick=()=>{slider.stepDown();update(true)};
+el('check').onclick=()=>{let correct=answer()===(volume?1000:100);el('msg').textContent=correct?(volume?'正解！ 100 個の段が 10 段で 1,000 L。':'正解！ 10 × 10 ＝ 100 ha。'):(volume?'手前の一面に 100 個。奥に何列ありますか？':'一列に 10 マス。何列ありますか？')};topic(false);
+</script></html>
