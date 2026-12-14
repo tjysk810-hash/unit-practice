@@ -11,7 +11,7 @@ select{font:inherit;color:inherit;border:1px solid #a6bbaa;border-radius:8px;bac
 #practice{justify-content:center}#practice header{flex:none}.quizcard{background:#fffef9;border:1px solid #b7c8b9;border-radius:20px;padding:clamp(12px,4vw,34px);text-align:center}.quizcard h2{font-size:clamp(19px,4vw,32px);margin:0}.quizcard p{margin:10px 0}.answerline{margin:10px 0;color:#195b50;overflow-wrap:anywhere}.answerline output{font-size:clamp(22px,5vw,42px)}#decimalTrack{position:relative;height:65px;margin:12px 0 6px;border:1px solid #a7bdb1;border-radius:8px;background:#edf3eb;touch-action:none;cursor:ew-resize;user-select:none}#digits{position:absolute;inset:0;display:grid;align-items:center}.digit{font:700 clamp(17px,4vw,29px)/1 system-ui;font-variant-numeric:tabular-nums}.pad{color:#93a99d}#dotHandle{pointer-events:none;position:absolute;top:50%;height:11px;width:11px;border-radius:50%;background:#9a4e0e;transform:translate(-50%,5px)}#dotHandle:after{content:'';position:absolute;top:16px;left:1px;border-bottom:7px solid #9a4e0e;border-left:5px solid transparent;border-right:5px solid transparent}.quizbuttons{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.quizbuttons button{min-width:64px}#quizFeedback{min-height:1.5em}#nextQ{background:#195b50;color:white}#practice button:disabled{opacity:.45}
 @media(max-width:550px){.entrances{grid-template-columns:1fr}.brand{flex-direction:column;gap:0;align-items:flex-start}.brand .back{font-size:11px}}
 @media(max-height:470px){#practice{padding:6px;gap:3px}.quizcard{padding:7px}.quizcard p,.answerline{margin:3px}#decimalTrack{height:49px;margin:3px 0}#dotHandle:after{top:12px}.quizcard button{padding:5px 10px}}
-</style><div id="home"><h1>単位の練習</h1><div class="entrances"><button id="toBasic">基本の変換（図解）<small>図を動かして、単位の大きさを確かめる</small></button><button id="toPractice">問題編<small>小数点を動かして、ランダム問題に答える</small></button><button id="toMap">地図で面積<small>榎列の校庭や田畑で、広さと距離を測る</small></button></div></div>
+</style><div id="home"><h1>単位の練習</h1><div class="entrances"><button id="toBasic">基本の変換（図解）<small>図を動かして、単位の大きさを確かめる</small></button><button id="toPractice">問題編<small>小数点を動かして、ランダム問題に答える</small></button><button id="toMap">地図で面積<small>榎列の校庭や田畑で、広さと距離を測る</small></button><button id="toLife">身近なもので体積<small>牛乳パックやお風呂と立方体を比べる</small></button></div></div>
 <div id="practice" hidden><header><h1>問題編</h1><a class="back" href="#home">入口に戻る</a></header><div class="quizcard"><h2 id="quizQuestion"></h2><div class="answerline"><output id="quizValue"></output> <b id="quizUnit"></b></div><div id="decimalTrack" role="slider" tabindex="0" aria-label="小数点の位置"><div id="digits" aria-hidden="true"></div><i id="dotHandle"></i></div><p>小数点をドラッグするか、ボタンで動かしましょう。</p><div class="quizbuttons"><button id="divide">÷10</button><button id="multiply">×10</button><button id="grade">答え合わせ</button></div><p id="quizFeedback" role="status"></p><button id="nextQ">次の問題</button></div></div>
 <main id="basic" hidden><header><div class="brand"><h1>基本の変換</h1><a class="back" href="#home">入口に戻る</a></div><nav aria-label="問題を選ぶ"><button id="area">面積</button><button id="volume">体積</button><button id="random" aria-label="全分野からランダム出題">ランダム出題</button></nav></header><article><figure><h2 id="question"></h2><svg id="pic" viewBox="0 0 400 300" role="img"></svg><div class="reading"><output id="value"></output> <b id="unit"></b></div><div class="figure-slider"><input id="slider" type="range" min="0" aria-label="答えの数"><div class="row"><small id="minLabel"></small><small id="maxLabel"></small></div></div><figcaption id="caption"></figcaption></figure><section><div class="pick"><label>もとの単位<select id="source"></select></label><span aria-hidden="true">→</span><label>変換先<select id="target"></select></label></div><label id="viewLabel" class="conversion">表示 <select id="view"><option value="whole">全体から</option><option value="close">手元から</option></select></label><label id="modeLabel">目盛り <select id="mode"><option value="side">一辺を1マスずつ</option><option value="ten">面積を10倍ずつ</option></select></label><div id="controls" class="controls"><button class="key" id="minus" aria-label="一目盛り減らす">−</button><button class="key" id="plus" aria-label="一目盛り増やす">＋</button><button class="check" id="check">答え合わせ</button></div><p id="msg" role="status"></p></section></article></main>
 <style>
@@ -73,6 +73,47 @@ select{font:inherit;color:inherit;border:1px solid #a6bbaa;border-radius:8px;bac
 <label id="mpTurn" class="mpRow">向き<input type="range" min="-90" max="90" aria-label="図形の角度"><span></span><button type="button" style="flex:none;padding:5px 10px" id="mpNorth">北に合わせる</button></label>
 <div class="mpRow" id="mpActions" hidden><button id="mpUndo">１つ戻す</button><button id="mpClear">消す</button></div>
 </div>
+<style>
+#home #toMap{grid-column:auto}
+#toLife{background:#e1eff6;border-color:#99bcc9}
+#life{height:100vh;height:100dvh;max-width:900px;margin:auto;padding:clamp(7px,2vw,18px);display:flex;flex-direction:column;gap:clamp(5px,1.25vh,14px);font-size:clamp(13px,3.6vw,17px)}
+#life h1{font-size:1.22em}
+#life button{touch-action:manipulation;min-height:40px;padding:7px 4px;white-space:nowrap}
+#life select{max-width:100%;font-size:1em;font-weight:bold}
+#lvScene,#lvPresets,#lvSteps,#lvActions,#lvTools{display:flex;gap:5px;align-items:center}
+#life button,#lvSteps b{flex:1}
+#lvTools{justify-content:space-between}
+#lvTools button{flex:0 0 auto;padding:5px 10px}
+#lvPic{position:relative;flex:1;min-height:150px;border-radius:18px;overflow:hidden;border:1px solid #b6cfc8;background:#edf5f3}
+#lvArt{position:absolute;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#lvArt:active{cursor:grabbing}
+#lvRead{text-align:center;line-height:1.4}
+#lvRead strong{display:block;color:#125949;font-size:1.35em;font-variant-numeric:tabular-nums}
+#lvSteps{background:#dfeade;border-radius:12px;text-align:center}
+#lvSteps b{flex:2;white-space:nowrap;font-variant-numeric:tabular-nums}
+#lvSteps button,#lvPour{background:#195b50;color:white}
+#life button:disabled{opacity:.48}
+#lvPanel{display:grid;gap:7px}
+#lvActions button{font-size:.95em}
+#life #lvPour{flex:1.25}
+#lvNote{font-size:.9em}
+@media(max-height:680px){#life{gap:4px;padding:6px}#life button{min-height:34px;padding:4px}#lvPanel{gap:4px}#lvRead{line-height:1.25}}
+@media(max-height:500px) and (orientation:landscape){
+#life{display:grid;grid-template-columns:1fr 46%;grid-template-rows:auto auto auto 1fr auto;font-size:13px}
+#lvPic{grid-column:1;grid-row:1/6}#lvRead{align-self:center}}
+@media(max-width:550px) and (max-height:650px){#home{gap:5px;padding:8px}.entrances{gap:7px}.entrances button{padding:12px}.entrances small{margin-top:4px}}
+</style>
+<div id="life" hidden>
+<header><a class="back" href="#">入口</a><h1>身近なもので体積</h1><span></span></header>
+<div id="lvScene"><button>台所</button><button>水槽</button><button>浴室</button></div>
+<div id="lvTools"><select id="lvThing" aria-label="比べるもの"></select><button id="lvReset">位置を戻す</button></div>
+<div id="lvPic"><svg id="lvArt" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="実物と立方体の大きさ比べ"></svg></div>
+<div id="lvRead" aria-live="polite"><strong id="lvValue"></strong><div id="lvNote"></div></div>
+<div id="lvPanel">
+<div id="lvSteps"><button id="lvMinus">−</button><b id="lvSide"></b><button id="lvPlus">＋</button></div>
+<div id="lvPresets"><button>1 cm³</button><button>1 dL</button><button>1 L</button><button>1 m³</button></div>
+<div id="lvActions"><button id="lvMatch">同じ体積にする</button><button id="lvPour">水を移す</button></div>
+</div></div>
 <script>
 const el=id=>document.getElementById(id);
 let volume=false;
@@ -691,12 +732,258 @@ const enamiMap=(()=>{
 })();
 el('toMap').onclick=()=>{location.hash='map'};
 
+const lifeApp=(()=>{
+ const $=id=>el('lv'+id),art=$('Art'),group=id=>Array.from($(id).querySelectorAll('button'));
+ // Dimensions in centimetres. Liquid volumes in cubic centimetres.
+ const items=[
+ ['牛乳パック',1000,7,7,23],['ペットボトル',500,6.6,0,21],['計量カップ',200,8,0,7],['小さじ',5,14,0,2],
+ ['水槽',72000,60,30,40],['浴槽の水',200000,100,50,52]];
+ const starts=[0,4,5,6],sky=['#e8f3ee','#e3f1f2','#e2f2fa'],floor=['#f3dfbf','#e5d6be','#c6e1e7'];
+ const presets=[1,100,1000,1000000];
+ let scene=0,id=0,side=10,dx=0,dy=0,drag=null,t=-1,raf=0,runId=0,scale=1;
+ const fmt=n=>Number(n.toFixed(4)).toLocaleString('ja-JP',{maximumFractionDigits:4});
+ const vol=n=>n>=1e6?fmt(n/1e6)+' m³':n>=1000?fmt(n/1000)+' L':fmt(n)+' mL';
+ const amount=()=>Math.round(side**3);
+ const step=sign=>side+(sign>0?(side<10?1:10):-(side<=10?1:10));
+ const roundSide=sign=>Math.max(1,Math.min(100,sign>0?Math.floor(step(1)/(side<10?1:10))*(side<10?1:10):Math.ceil(step(-1)/(side<=10?1:10))*(side<=10?1:10)));
+ function stop(){cancelAnimationFrame(raf);runId++;raf=0;t=-1;drag=null}
+ function resizeCube(n){stop();side=n;dx=dy=0;render()}
+ function choose(i){
+  id=i;
+  $('Thing').value=String(i);
+  resizeCube([10,10,5,1,10,100][i])
+ }
+ function openScene(n){
+  scene=n;
+  group('Scene').forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)));
+  $('Thing').innerHTML=items.map(([name,q],i)=>i>=starts[n]&&i<(starts[n+1])?'<option value="'+i+'">'+name+'（'+vol(q)+'）</option>':'').join('');
+  $('Thing').disabled=n!==0;
+  choose(starts[n])
+ }
+ function render(){
+  const [name,q,A,B,H]=items[id],v=amount(),fill=id===5?t/5:t;
+  const W=art.clientWidth||360,F=art.clientHeight||320;
+  const gap=Math.max(A+.42*B,side)*.16;
+  const objW=A+.42*B, objH=H+.32*B;
+  const full=objW+gap+side*1.42,top=Math.max(objH,side*1.32);
+  const u=scale=Math.min((W-34)/full,Math.max(66,F-90)/top);
+  const left=(W-full*u)/2,base=(F+top*u)/2-2;
+  const cx=left+(objW+gap)*u+dx,cy=base+dy;
+  const ink='#214c54',water=['#65dafa','#29adde','#1282b7'],glass=['#ebfdff','#85dbe8','#5cb3cc'];
+  let svg='';
+  function add(str){svg+=str}
+  function line(x,y,a,b,color=ink,sw=1){add('<path d="M'+x+' '+y+'L'+a+' '+b+'" fill="none" stroke="'+color+'" stroke-width="'+sw+'"/>')}
+  function rect(x,y,w,h,col,r=0){add('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+col+'"/>')}
+  function oval(x,y,w,h,col){add('<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fill="'+col+'"/>')}
+  function poly(pts,color,stroke='none',sw=0){add('<polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="'+color+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>')}
+  function textAt(x,y,str,size,color=ink){add('<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="sans-serif" font-size="'+size+'" font-weight="bold" style="fill:'+color+'">'+str+'</text>')}
+  function tag(x,y,str,bg){
+   let width=16+Array.from(str).reduce((a,l)=>a+(l.charCodeAt(0)>255?12:7.5),0);
+   x=Math.max(width/2+4,Math.min(W-width/2-4,x));rect(x-width/2,y-12,width,24,bg,9);textAt(x,y+4,str,12,'#ffffff')
+  }
+  function box(x,y,a,b,h,colors,opacity=1,edge=ink,sw=1){
+   const z=b*.42,d=b*.32;
+   add('<g opacity="'+opacity+'" stroke-linejoin="round">');
+   poly([[x,y-h],[x+z,y-h-d],[x+a+z,y-h-d],[x+a,y-h]],colors[0],edge,sw);
+   poly([[x+a,y],[x+a,y-h],[x+a+z,y-h-d],[x+a+z,y-d]],colors[2],edge,sw);
+   poly([[x,y],[x+a,y],[x+a,y-h],[x,y-h]],colors[1],edge,sw);
+   add('</g>')
+  }
+  function grid(a,b,h,size,opacity){
+   add('<g opacity="'+opacity+'">');
+   const z=.42*b,d=.32*b;
+   for(let i=size;i<a-.0001;i+=size){line(i,0,i,-h,'#13596b',.8/u);line(i,-h,i+z,-h-d,'#13596b',.8/u)}
+   for(let i=size;i<h-.0001;i+=size){line(0,-i,a,-i,'#13596b',.8/u);line(a,-i,a+z,-i-d,'#13596b',.8/u)}
+   for(let i=size;i<b-.0001;i+=size){line(.42*i,-h-.32*i,a+.42*i,-h-.32*i,'#13596b',.8/u);line(a+.42*i,-.32*i,a+.42*i,-h-.32*i,'#13596b',.8/u)}
+   add('</g>')
+  }
+  const horizon=Math.max(24,base-Math.max(side*.32,B*.32)*u-15);
+  rect(0,0,W,F,sky[scene]);
+  function beakers(){
+   const p=Math.min(5,5*t),index=Math.min(4,Math.floor(p));
+   const f=Math.min(1,(p-index)/.82),filled=index+f;
+   const pitch=Math.min((W-12)/5,(F-42)/2.3,98),w=pitch*.72,h=w*.93;
+   const x0=(W-4*pitch)/2,center=x0+index*pitch;
+   const bottom=F-26,rim=bottom-h,neck=rim-Math.min(45,pitch*.47);
+   rect(0,0,W,F,'#e9f5f4');rect(0,bottom-5,W,31,'#f1ddbd');
+   tag(W/2,16,'残り '+Math.round((5-filled)*100)+' mL','#14576b');
+   
+   const bottleW=Math.min(2*pitch,(W-12)/2,Math.max(30,neck-34)),bH=bottleW*.32;
+   const slide=Math.max(0,(p-index-.82)/.18);
+   const nx=center+(index<4?slide*pitch:0);
+   const angle=-20-140*Math.max(0,Math.min(1,(nx-x0-pitch)/(pitch*2)));
+   add('<g transform="translate('+nx+' '+neck+') rotate('+angle+')">');
+   const r=bottleW;
+   poly([[0,-bH*.15],[r*.16,-bH*.15],[r*.28,-bH*.5],[r,-bH*.5],[r,bH*.5],[r*.28,bH*.5],[r*.16,bH*.15],[0,bH*.15]],'#fff','#29687d',1.5);
+   const waterH=(1-filled/5)*bH*.92;
+   rect(.29*r,.46*bH-waterH,.69*r,waterH,'#69d3f1',2);
+   rect(.05*r,-bH*.21,.07*r,.42*bH,'#207896',1);
+   rect(.48*r,-bH*.5,.26*r,bH,'#177394',2);add('</g>');
+   if(f<1&&t>0)line(center,neck,center,bottom-h*(.08+.77*f),'#1bb6e0',3.5);
+   for(let i=0;i<5;i++){
+    const x=x0+pitch*i,l=x-w/2,part=Math.min(1,Math.max(0,filled-i));
+    add('<path d="M'+(l-3)+' '+rim+' h'+(w+3)+' v'+(h-6)+' q0 6 -6 6 h-'+(w-12)+' q-6 0 -6 -6 v-'+(h-10)+' Z" fill="#ffffff" fill-opacity=".72" stroke="#245868" stroke-width="1.6"/>');
+    const depth=(h*.85-3)*part;
+    if(depth>0)rect(l+2,bottom-2-depth,w-4,depth,'#63d2f1',2);
+    for(let j=1;j<=4;j++){
+     let y=bottom-2-(h*.85-3)*j/4;
+     line(l+1,y,l+(j===4?w*.95:w*.19),y,'#236177',j===4?1.6:1);
+    }
+    textAt(x+2,bottom-h*.29,'1 dL',Math.min(13,w*.26));
+    textAt(x,bottom+17,Math.round(part*100)+' mL',Math.min(12,pitch*.19))
+   }
+   art.innerHTML=svg;
+   $('Value').textContent='500 mL ＝ 5 dL';
+   $('Note').textContent='1 dL（100 mL）のビーカー 5 杯分';
+  }
+  art.setAttribute('viewBox','0 0 '+W+' '+F);
+  const pouring=t>=0;
+  $('Pour').hidden=![0,1,5].includes(id);
+  $('Pour').textContent=t===1?'元に戻す':pouring?'中止':id===5?'200 L を移す':id===1?'ビーカー5個に注ぐ':'牛乳を移す';
+  $('Steps').hidden=$('Match').hidden=pouring;
+  $('Presets').hidden=pouring;
+  $('Reset').disabled=pouring;
+  if(id===1&&pouring){beakers();return}
+  {
+   for(let i=0;i<W;i+=44)line(i,0,i,horizon,'#ffffff',2);
+   for(let i=0;i<horizon;i+=44)line(0,i,W,i,'#ffffff',2)
+  }
+  rect(0,horizon,W,F-horizon,floor[scene]);
+  for(let i=1;i<=3;i++)line(0,horizon+i*33,W,horizon+i*33,'#ffffff',1);
+  const remain=t<0?1:1-t;
+  const pen=1.25/u;
+  function start(x,y){add('<g transform="translate('+x+' '+y+') scale('+u+')">')}
+  start(left,base);
+  add('<g opacity=".14">');oval(objW*.5,0,objW*.53,Math.min(A*.07,8/u),ink);add('</g>');
+  if(id===0){
+   const blue='#24699c';
+   box(0,0,7,7,20,['#eaf7ff','#fffdf5','#c5e0ed'],1,ink,pen);
+   poly([[0,-20],[7,-20],[8.47,-24.12],[1.47,-24.12]],blue,ink,pen);
+   poly([[7,-20],[8.47,-24.12],[9.94,-22.24]],'#9acfe7',ink,pen);
+   rect(1.47,-24.8,7,.8,'#fdfbf2');
+   rect(.05,-19.9,6.9,2.5,blue);rect(.05,-3,6.9,3,blue);
+   if(t>=0)rect(.15,-19.6*remain,6.7,19.6*remain,'#6ed5ed');
+   textAt(3.5,-14.1,'MILK',2.02,blue);
+   oval(3.5,-10,1.85,1.85,blue);poly([[1.79,-10.7],[5.21,-10.7],[3.5,-13.2]],blue);
+   textAt(3.5,-4.5,'1 L',1.75,blue)
+  }else if(id===1){
+   poly([[.3,0],[0,-1],[0,-15],[.4,-16],[2,-18.2],[2,-20],[4.6,-20],[4.6,-18.2],[6.2,-16],[6.6,-15],[6.6,-1],[6.3,0]],'#d5f5fc',ink,pen);
+   rect(.18,-15*remain,6.24,15*remain,'#66ceeb',.45);
+   for(let j=1;j<=6;j++)line(.5,-2*j,6.1,-2*j,'#e7fcff',pen);
+   rect(1.82,-21,2.96,1.6,'#16769b',.25);rect(0,-12,6.6,5,'#176c8b');textAt(3.3,-9,'500 mL',1.42,'white')
+  }else if(id===2){
+   rect(6.3,-5.8,2.7,4.8,ink,.85);rect(6.8,-5.3,1.7,3.8,sky[0],.55);
+   rect(0,-6.6,7,6.6,'#f9ffff',.6);rect(.15,-5.5*remain,6.7,5.5*remain,'#79d5ef',.35);
+   oval(3.5,-6.6,3.5,.55,'#a5dce6');
+   for(let i=1;i<=4;i++){line(.3,-1.375*i,1.6,-1.375*i,ink,pen);textAt(3.3,-1.375*i+.36,String(50*i),.9)}
+  }else if(id===3){
+   rect(3,-.7,11,.92,'#788d9c',.42);rect(3,-1,11,.78,'#c9d7df',.38);
+   oval(1.95,-.38,2.1,1.15,'#738d9e');oval(1.95,-.73,2.1,1.04,'#d4e0e6');oval(1.95,-.72,1.8*remain,.8*remain,'#39b6df')
+  }
+  else{
+   const inner=id===5?40:H;
+   const rim=id===5?'#729eab':ink;
+   box(0,0,A,B,H,glass,.55,rim,pen);
+   if(remain>0)box(0,0,A,B,inner*remain,water,.84,'#268fa9',pen*.65);
+   if(id===4){
+    if(t<0&&id===4){
+     line(0,-H,A,-H,ink,pen*1.6);line(A,-H,A+B*.42,-H-B*.32,ink,pen*1.6)
+    }
+    line(0,0,A,0,ink,pen*2);line(A,0,A+B*.42,-B*.32,ink,pen*2);
+    if(t<0&&A*u>110)textAt(A*.60,-H-B*.32-3,'60 × 30 × 40 cm',12/u)
+   }else{
+    if(id===5){
+     rect(-4,-H-12,4,H+12,'#7196aa',1.6);rect(-4,-H-13,18,4,'#7196aa',2);rect(11,-H-12,4,7,'#7196aa',1.5);
+     add('<g opacity=".32">');rect(0,-H,A,H,'#fffefa',3);add('</g>');
+     
+    }
+    for(const y of [-H,0]){
+     line(0,y,A,y,rim,5);line(A,y,A+.42*B,y-.32*B,rim,5)
+    }
+    line(0,-H,B*.42,-H-B*.32,rim,4);line(B*.42,-H-B*.32,A+B*.42,-H-B*.32,rim,4);
+   }
+   if(remain>0)grid(A,B,inner*remain,10,.94);
+  }
+  add('</g>');
+  start(cx,cy);
+  if(fill>0)box(0,0,side,side,side*fill,water,.87,'#0c7798',pen);
+  box(0,0,side,side,side,['#ffed83','#ffcc4d','#efaa25'],t<0?.43:.12,ink,pen);
+  if(id===5&&pouring){
+   if(fill>0)grid(side,side,side*fill,10,.93);
+   for(let i=1;i<5;i++)line(0,-20*i,100,-20*i,'#88691f',1/u);
+  }else if(side>1&&side*u>18)grid(side,side,side,side>10?10:1,.65);
+  box(0,0,side,side,side,['none','none','none'],1,'#735114',1.65/u);
+  add('</g>');
+  const mid=cx+.71*side*u;
+  if(t>0&&t<1){
+   const ax=left+objW*u*.53,ay=base-(id===5?40*remain+8:objH*.56)*u,bx=mid,by=cy-side*u*(fill+.16);
+   const path='M'+ax+' '+ay+' Q'+(ax+bx)/2+' '+Math.max(0,base-top*u-68)+' '+bx+' '+by;
+   add('<path d="'+path+'" fill="none" stroke="#187d9e" stroke-width="5" stroke-linecap="round"/><path d="'+path+'" fill="none" stroke="#b5f4ff" stroke-width="3" stroke-dasharray="6 10" stroke-dashoffset="'+(-t*240)+'"/>')
+  }
+  const reading=n=>q<1000?fmt(Math.round(n*10)/10)+' mL':fmt(Math.round(n)/1000)+' L';
+  const overlap=Math.abs(mid-left-objW*u/2)<88&&Math.abs(cy-base)<30;
+  if(!overlap)tag(left+objW*u/2,base+23,t>=0?reading(q*remain):vol(q),'#166881');
+  tag(mid,Math.max(15,Math.min(F-16,cy+23)),t>=0?reading(t*q):v===100?'1 dL':vol(v),'#7b5416');
+  if(t>=0)tag(W/2,18,reading(t*q)+' / '+reading(v),'#155765');
+  else if(side*u>=45)tag(mid,Math.max(14,cy-1.32*side*u-16),(Number.isInteger(side)?'':'約')+fmt(+side.toFixed(2))+' cm','#7b5416');
+  art.innerHTML=svg;
+  if(t<0||t===0||t===1){
+   $('Value').textContent=v===100?'1 dL ＝ 100 mL ＝ 100 cm³':v===1e6?'1 m³ ＝ 1,000 L':fmt(v)+' cm³ ＝ '+(v>=1000?fmt(v/1000)+' L':fmt(v)+' mL');
+   $('Side').textContent='一辺 '+(Number.isInteger(side)?'':'約 ')+fmt(+side.toFixed(2))+' cm';
+   $('Minus').disabled=side<=1;$('Plus').disabled=side>=100;
+   for(const [key,sg] of [['Minus',-1],['Plus',1]])$(key).textContent=Number.isInteger(side)?(sg>0?'＋':'−')+Math.abs(step(sg)-side):sg>0?'＋':'−';
+   group('Presets').forEach((b,i)=>b.setAttribute('aria-pressed',String(v===presets[i])));
+   $('Note').textContent=id===5?(pouring?'200 L は 1 m³ の 5 分の 1（水深 20 cm）':'水のマスは一辺 10 cm。10 × 5 × 4 ＝ 200 L'):
+    id===4?'一辺 10 cm の立方体が 6 × 3 × 4 ＝ 72 個':
+    id===1?'500 mL は 1 dL のビーカー何杯分かな？':
+    pouring?'牛乳 1 L で、一辺 10 cm の立方体がいっぱいになります。':'黄色の立方体を動かして、重ねてみよう。';
+  }
+ }
+ function pour(){
+  if(![0,1,5].includes(id))return;
+  if(t>=0){stop();render();return}
+  stop();dx=dy=0;if(id!==1)side=id===5?100:10;t=0;render();
+  let startTime;const seq=runId;
+  function tick(now){
+   if(seq!==runId)return;
+   if(startTime===undefined)startTime=now;
+   t=Math.min(1,(now-startTime)/(id===1?7000:3000));
+   render();if(t<1)raf=requestAnimationFrame(tick)
+  }
+  raf=requestAnimationFrame(tick)
+ }
+ group('Scene').forEach((b,i)=>b.onclick=()=>openScene(i));
+ group('Presets').forEach((b,i)=>b.onclick=()=>resizeCube(Math.cbrt(presets[i])));
+ $('Thing').onchange=e=>choose(+e.target.value);
+ $('Minus').onclick=()=>resizeCube(roundSide(-1));$('Plus').onclick=()=>resizeCube(roundSide(1));
+ $('Match').onclick=()=>resizeCube(Math.cbrt(items[id][1]));
+ $('Reset').onclick=()=>resizeCube(side);$('Pour').onclick=pour;
+ art.onpointerdown=e=>{
+  if(!e.isPrimary||t>=0)return;
+  art.setPointerCapture(e.pointerId);drag=[e.clientX-dx,e.clientY-dy]
+ };
+ art.onpointermove=e=>{
+  if(!drag||!e.isPrimary)return;
+  dx=Math.min(0,Math.max(side*scale*1.42-art.clientWidth+25,e.clientX-drag[0]));
+  const [, ,a,b,h]=items[id],top=Math.max(h+.32*b,side*1.32);
+  const base=(art.clientHeight+top*scale)/2-2;
+  dy=Math.max(6+side*1.32*scale-base,Math.min(art.clientHeight-35-base,e.clientY-drag[1]));render()
+ };
+ art.onpointerup=art.onpointercancel=()=>drag=null;
+ function fit(){if(!el('life').hidden){dx=dy=0;render()}}
+ if(window.ResizeObserver)new ResizeObserver(fit).observe(art);
+ window.addEventListener('resize',fit);
+ return visible=>{stop();if(visible)openScene(0)}
+})();
+el('toLife').onclick=()=>location.hash='life';
+
 function route(){
  const page=location.hash.slice(1);
  el('mapPage').hidden=page!=='map';
- el('home').hidden=page==='map'||page==='basic'||page==='practice';
+ el('life').hidden=page!=='life';
+ el('home').hidden=page==='life'||page==='map'||page==='basic'||page==='practice';
  el('basic').hidden=page!=='basic';el('practice').hidden=page!=='practice';
- if(page==='map')enamiMap();
+ lifeApp(page==='life');if(page==='map')enamiMap();
  if(page==='practice'&&!quiz)newQuiz();
 }
 el('toBasic').onclick=()=>{location.hash='basic'};
